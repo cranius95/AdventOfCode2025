@@ -18,7 +18,7 @@ function path(string $file, string $waypointOrder, int $count): int {
     for ($i = 0; $i < $len; $i++) {
         $ch = $file[$i];
         $next = strpos($waypointOrder, $ch);
-        $res += calculate_distance($current, $next, $count);
+        $res += distance($current, $next, $count);
         $current = $next;
     }
     return $res;
@@ -36,7 +36,7 @@ function longest_path(string $data, string $waypointOrder, int $count): int {
         $ch = $reverse[$i];
         if (isset($freqs[$ch])) {
             $next = strpos($waypointOrder, $ch);
-            $res += calculate_distance($current, $next, $count) + ($freqs[$ch] - 1) * $count;
+            $res += distance($current, $next, $count) + ($freqs[$ch] - 1) * $count;
             $current = $next;
         }
     }
